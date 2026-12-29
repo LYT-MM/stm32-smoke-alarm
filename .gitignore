@@ -1,0 +1,20 @@
+# Keil build outputs
+Objects/
+Listings/
+DebugConfig/
+*.uvguix.*
+*.uvoptx.bak
+*.bak
+*.dep
+*.o
+*.d
+*.crf
+*.lst
+*.map
+*.axf
+*.hex
+*.bin
+*.htm
+*.lnp
+*.sct
+*.build_log.htm
