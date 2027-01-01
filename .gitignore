@@ -1,9 +1,9 @@
-# Keil build outputs
+# Keil build outputs and local settings
 Objects/
 Listings/
 DebugConfig/
 *.uvguix.*
-*.uvoptx.bak
+*.uvoptx
 *.bak
 *.dep
 *.o

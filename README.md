@@ -37,12 +37,13 @@ Hardware/Fan.c           继电器控制
 Hardware/OLED.c          OLED 驱动与字库
 Hardware/ESP8266.c       AT 指令连 WiFi、MQTT 连接/发布/订阅、命令轮询
 delay/                   微秒/毫秒延时
-Start/ Library/          STM32F10x 标准外设库
+Start/                   Cortex-M3 内核、系统时钟与 STM32F10x 中容量启动文件
+Library/                 标准外设库（ADC、GPIO、RCC、TIM、USART、misc）
 ```
 
 ## 编译与运行
 
-1. 用 Keil MDK5 打开 `Project.uvprojx`
+1. 使用 Keil MDK5（工程配置为 ARM Compiler 5.06 update 5、Keil.STM32F1xx_DFP 2.2.0）打开 `Project.uvprojx`
 2. 在 `Hardware/ESP8266.h` 中填入自己的 WiFi 和 OneNET 参数：
    ```c
    #define WIFI_SSID          "你的WiFi名称"
@@ -53,7 +54,7 @@ Start/ Library/          STM32F10x 标准外设库
    #define ONENET_PASSWORD    "OneNET 鉴权 token"
    #define ONENET_MQTT_HOST   "你的产品ID.mqtts.acc.cmcconenet.cn"
    ```
-3. 编译、烧录到 STM32F103C8T6
+3. 选择 Rebuild 编译，生成 `Objects/Project.hex`。首次烧录前，在 Options for Target → Debug 中选择实际使用的调试器，确认下载设置后烧录到 STM32F103C8T6。
 4. 上电后需在洁净空气中预热约 60 秒完成标定
 
 > 公共 EMQX（`broker.emqx.io`）的主题为 `lihaibo/sensor`（上报）与 `lihaibo/cmd`（命令），可自行修改。
